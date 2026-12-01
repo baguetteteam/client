@@ -106,7 +106,12 @@ a:focus-visible, summary:focus-visible { outline: 2px solid var(--accent); outli
   overflow: hidden;
   text-align: center;
 }
- .os-stage { background: var(--dark); color: var(--dark-text); }
+.os-stage {
+  color: var(--dark-text);
+  background:
+    radial-gradient(ellipse 115% 90% at 50% 72%, rgba(162,95,53,.30) 0%, rgba(162,95,53,.16) 38%, transparent 76%),
+    linear-gradient(to bottom, var(--dark) 0%, var(--dark) 64%, rgba(33,23,17,.94) 76%, rgba(33,23,17,.68) 87%, var(--page) 100%);
+}
 .os-stage .eyebrow { color: var(--dark-muted); }
 .os-stage .feature-copy > p:not(.eyebrow) { color: var(--dark-text); }
 .os-stage .text-link { color: var(--dark-accent); }
@@ -137,7 +142,7 @@ a:focus-visible, summary:focus-visible { outline: 2px solid var(--accent); outli
   display: grid;
   place-items: center;
   overflow: hidden;
-  background: radial-gradient(ellipse at 50% 85%, rgba(162,95,53,.24), transparent 55%);
+  background: transparent;
 }
 .os-visual-logo {
   display: block;
