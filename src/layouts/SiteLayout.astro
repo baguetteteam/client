@@ -198,7 +198,7 @@ const globalLinks = [
           image.setAttribute("href", map);
           image.setAttribute("width", String(width));
           image.setAttribute("height", String(height));
-          const effect = /Chrome\\//.test(navigator.userAgent)
+          const effect = navigator.userAgent.includes("Chrome/")
             ? "saturate(1.4) url(#" + id + ")"
             : "blur(2px) saturate(1.4)";
           link.style.backdropFilter = effect;
