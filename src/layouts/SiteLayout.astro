@@ -26,7 +26,10 @@ const navigation = [
   <body>
     <header class="site-header">
       <a class="wordmark" href="/" aria-label="BaguetteOS overview">
-        <span class="wordmark-mark" aria-hidden="true">B</span>
+        <svg class="baguette-mark" viewBox="0 0 40 40" aria-hidden="true">
+          <path d="M7 29C5 26 7 20 12 14C17 8 25 5 30 8C35 11 33 19 28 25C23 31 13 35 9 32Z" fill="currentColor" />
+          <path d="M13 17L18 20M19 11L24 14M23 25L28 27" fill="none" stroke="#f2f2f2" stroke-width="2.2" stroke-linecap="round" />
+        </svg>
         <span>baguetteOS</span>
       </a>
       <nav class="site-nav" aria-label="Main navigation">
@@ -45,8 +48,21 @@ const navigation = [
     </main>
 
     <footer class="site-footer">
-      <span>BAGUETTEOS</span>
-      <span>OPEN DEVELOPMENT · x86-64</span>
+      <div class="footer-identity">
+        <a class="footer-wordmark" href="https://github.com/baguetteteam" aria-label="BaguetteTeam on GitHub">
+          <svg class="baguette-mark footer-mark" viewBox="0 0 40 40" aria-hidden="true">
+            <path d="M7 29C5 26 7 20 12 14C17 8 25 5 30 8C35 11 33 19 28 25C23 31 13 35 9 32Z" fill="currentColor" />
+            <path d="M13 17L18 20M19 11L24 14M23 25L28 27" fill="none" stroke="#f2f2f2" stroke-width="2.2" stroke-linecap="round" />
+          </svg>
+          <span>baguetteTeam</span>
+        </a>
+        <p>Built around a love for baguettes.</p>
+      </div>
+      <div class="footer-links">
+        <a href="https://github.com/baguetteteam">TEAM</a>
+        <a href="https://github.com/baguetteteam/os">OPERATING SYSTEM</a>
+        <span>© {new Date().getFullYear()} baguetteTeam</span>
+      </div>
     </footer>
   </body>
 </html>
