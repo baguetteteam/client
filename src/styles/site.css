@@ -333,7 +333,7 @@ code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: .
 }
 .nav-links a[aria-current="page"] { color: var(--text); }
 .site-main:focus { outline: none; }
-.home-bottom { min-height: 300px; padding: 72px 24px 78px; }
+.home-bottom { min-height: 300px; padding: 72px 24px 36px; }
 .home-bottom-inner {
   width: min(100%, 900px);
   margin: 0 auto;
@@ -374,7 +374,7 @@ code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: .
   .home-bottom-inner { grid-template-columns: 1fr; gap: 28px; }
 }
 @media (max-width: 480px) {
-  .home-bottom { padding: 58px 24px 64px; }
+  .home-bottom { padding: 58px 24px 36px; }
   .home-link-row { grid-template-columns: 1fr 16px; gap: 4px 12px; padding: 12px 0; }
   .home-link-title { grid-column: 1; }
   .home-link-description { grid-column: 1; }
