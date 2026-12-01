@@ -5,48 +5,53 @@ import SiteLayout from "../layouts/SiteLayout.astro";
   title="Build"
   description="Build requirements and commands for the current BaguetteOS kernel source."
 >
-  <section class="page-heading">
-    <p class="kicker">Developer reference / 003</p>
+  <section class="page-intro">
     <h1>Build</h1>
-    <p class="page-lead">
-      The current build produces a freestanding x86-64 kernel ELF. It does not
-      package a bootable ISO or launch QEMU yet.
+    <p>
+      The current Makefile compiles the freestanding kernel into an ELF file.
+      It does not create a bootable ISO or launch an emulator.
     </p>
   </section>
 
-  <section class="prose">
-    <h2>Requirements</h2>
-    <ul>
-      <li>An <code>x86_64-elf</code> GCC cross-compiler.</li>
-      <li>GNU Make.</li>
-      <li>ELF-capable binutils, including <code>x86_64-elf-readelf</code>.</li>
+  <section class="section" aria-labelledby="requirements">
+    <div class="section-heading"><h2 id="requirements">Requirements</h2></div>
+    <ul class="requirements">
+      <li><code>x86_64-elf-gcc</code> cross-compiler</li>
+      <li>GNU Make</li>
+      <li><code>x86_64-elf-readelf</code> from an ELF-capable binutils toolchain</li>
     </ul>
-
-    <h2>Build the kernel</h2>
-    <pre><code>make</code></pre>
-    <p>The output is <code>build/kernel.elf</code>.</p>
-
-    <h2>Inspect the ELF</h2>
-    <pre><code>make check</code></pre>
-    <p>This runs <code>x86_64-elf-readelf -h</code> against the kernel image.</p>
-
-    <h2>Clean generated files</h2>
-    <pre><code>make clean</code></pre>
-
-    <div class="note">
-      ISO packaging, a bundled Limine boot image, automated QEMU execution,
-      and a verified boot test are not part of the current repository build.
-    </div>
-
-    <h2>Source tree</h2>
-    <ul>
-      <li><code>kernel/</code> — freestanding kernel entry point.</li>
-      <li><code>include/</code> — boot protocol declarations.</li>
-      <li><code>docs/</code> — architecture notes.</li>
-      <li><code>linker.ld</code> — kernel memory layout.</li>
-      <li><code>Makefile</code> — kernel build rules.</li>
-    </ul>
-
-    <p><a class="text-link" href="https://github.com/baguetteteam/os">Open baguetteteam/os on GitHub →</a></p>
   </section>
+
+  <section class="section" aria-labelledby="commands">
+    <div class="section-heading"><h2 id="commands">Commands</h2></div>
+    <div class="command">
+      <div><h3>Build the kernel</h3><p>Compile <code>kernel/main.c</code> and link the kernel ELF.</p></div>
+      <pre><code>make</code></pre>
+      <p class="command-output">Output: <code>build/kernel.elf</code></p>
+    </div>
+    <div class="command">
+      <div><h3>Inspect the ELF</h3><p>Print the ELF header using the cross-toolchain.</p></div>
+      <pre><code>make check</code></pre>
+    </div>
+    <div class="command">
+      <div><h3>Clean generated files</h3><p>Remove the build directory.</p></div>
+      <pre><code>make clean</code></pre>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="files">
+    <div class="section-heading"><h2 id="files">Relevant files</h2></div>
+    <ul class="source-list">
+      <li><a href="https://github.com/baguetteteam/os/blob/main/Makefile">Makefile</a><span>Compiler flags and build targets</span></li>
+      <li><a href="https://github.com/baguetteteam/os/blob/main/kernel/main.c">kernel/main.c</a><span>Kernel entry and framebuffer renderer</span></li>
+      <li><a href="https://github.com/baguetteteam/os/blob/main/include/limine.h">include/limine.h</a><span>Limine request structures</span></li>
+      <li><a href="https://github.com/baguetteteam/os/blob/main/linker.ld">linker.ld</a><span>ELF layout and kernel addresses</span></li>
+      <li><a href="https://github.com/baguetteteam/os/blob/main/limine.conf">limine.conf</a><span>Limine entry configuration</span></li>
+    </ul>
+  </section>
+
+  <p class="page-note">
+    ISO packaging, a bundled Limine boot image, automated QEMU execution, and a
+    verified boot test are not part of the current repository build.
+  </p>
 </SiteLayout>
