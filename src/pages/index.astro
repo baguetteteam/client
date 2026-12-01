@@ -2,124 +2,115 @@
 import SiteLayout from "../layouts/SiteLayout.astro";
 ---
 <SiteLayout
-  title="Overview"
-  description="BaguetteOS system overview, current implementation status, and technical targets."
+  title="BaguetteOS"
+  description="The project, current kernel implementation, and source code for BaguetteOS."
 >
-  <section class="page-heading">
-    <p class="kicker">Operating system project / 001</p>
+  <section class="intro">
     <h1>BaguetteOS</h1>
-    <p class="page-lead">
-      An experimental operating system for x86-64. The project starts with a small,
-      inspectable kernel and grows outward into system services and a user environment.
+    <p>
+      An experimental operating system for x86-64, built from a small freestanding
+      kernel toward a native system with higher-level services and a user environment.
     </p>
   </section>
 
-  <section aria-labelledby="system-overview">
-    <div class="section-label">
-      <h2 id="system-overview">SYSTEM OVERVIEW</h2>
-      <span>STATE · DECEMBER 2026</span>
+  <section class="section current-section" aria-labelledby="current-state">
+    <div class="section-heading">
+      <h2 id="current-state">Current implementation</h2>
+      <span class="section-aside">Source: baguetteteam/os</span>
     </div>
-    <div class="tile-grid">
-      <article class="tile dark wide">
-        <span class="tile-label">DEVELOPMENT STATE</span>
-        <div>
-          <strong class="tile-value">Kernel bootstrap</strong>
-          <p class="tile-detail">Initial Limine integration and framebuffer output are present. The kernel is not yet a complete operating system.</p>
-        </div>
-      </article>
-      <article class="tile blue">
-        <span class="tile-label">TARGET ARCHITECTURE</span>
-        <strong class="tile-value">x86-64</strong>
-      </article>
-      <article class="tile">
-        <span class="tile-label">BOOT PROTOCOL</span>
-        <strong class="tile-value">Limine</strong>
-      </article>
-      <article class="tile orange">
-        <span class="tile-label">KERNEL</span>
-        <strong class="tile-value">Freestanding C</strong>
-      </article>
-      <article class="tile">
-        <span class="tile-label">FIRST EXECUTION TARGET</span>
-        <strong class="tile-value">QEMU</strong>
-      </article>
-      <article class="tile dark wide">
-        <span class="tile-label">SOURCE CODE</span>
-        <div>
-          <strong class="tile-value">baguetteteam / os</strong>
-          <p class="tile-detail">Kernel source, boot configuration, linker layout, and architecture notes.</p>
-          <a class="tile-link" href="https://github.com/baguetteteam/os">OPEN REPOSITORY</a>
-        </div>
-      </article>
+    <div class="current-grid">
+      <div class="current-copy">
+        <p class="status-line"><span class="status-dot"></span> Early kernel foundation</p>
+        <p>
+          The kernel contains a Limine entry path and a basic framebuffer renderer.
+          It validates the boot protocol response, clears the display, draws the
+          BaguetteOS wordmark, and halts.
+        </p>
+        <p class="muted">
+          This is the initial kernel bootstrap, not a complete or interactive operating system.
+        </p>
+      </div>
+      <dl class="system-facts">
+        <div><dt>Architecture</dt><dd>x86-64</dd></div>
+        <div><dt>Boot protocol</dt><dd>Limine</dd></div>
+        <div><dt>Kernel</dt><dd>Freestanding C</dd></div>
+        <div><dt>Build output</dt><dd><code>kernel.elf</code></dd></div>
+      </dl>
     </div>
   </section>
 
-  <section class="content-section" aria-labelledby="implementation">
-    <div class="section-label">
-      <h2 id="implementation">IMPLEMENTATION STATUS</h2>
-      <span>WHAT EXISTS — WHAT DOES NOT</span>
+  <section class="section" aria-labelledby="boot-path">
+    <div class="section-heading">
+      <h2 id="boot-path">Boot path</h2>
+      <a href="/architecture/">Architecture</a>
     </div>
-    <dl class="data-list">
-      <div class="data-row">
-        <dt>Limine boot integration</dt>
-        <dd>Boot protocol request structures and kernel entry point.</dd>
-        <span class="state">IN SOURCE</span>
+    <ol class="boot-path">
+      <li>
+        <span class="flow-name">Firmware</span>
+        <p>Starts the Limine bootloader.</p>
+      </li>
+      <li>
+        <span class="flow-name">Limine</span>
+        <p>Loads the kernel ELF and provides boot responses.</p>
+      </li>
+      <li>
+        <span class="flow-name">Kernel entry</span>
+        <p>Checks the base revision and framebuffer response.</p>
+      </li>
+      <li>
+        <span class="flow-name">Framebuffer</span>
+        <p>Clears the display and draws the boot wordmark.</p>
+      </li>
+      <li>
+        <span class="flow-name">Halt</span>
+        <p>Stops execution. No scheduler exists yet.</p>
+      </li>
+    </ol>
+  </section>
+
+  <section class="section" aria-labelledby="implementation">
+    <div class="section-heading">
+      <h2 id="implementation">Subsystem status</h2>
+      <a href="/architecture/">System architecture</a>
+    </div>
+    <dl class="implementation-list">
+      <div class="implementation-row">
+        <dt>Limine requests and kernel entry</dt>
+        <dd>Present in source</dd>
       </div>
-      <div class="data-row">
-        <dt>Framebuffer output</dt>
-        <dd>Basic 32-bit RGB framebuffer clearing and text rendering.</dd>
-        <span class="state">IN SOURCE</span>
+      <div class="implementation-row">
+        <dt>Framebuffer output and basic text rendering</dt>
+        <dd>Present in source</dd>
       </div>
-      <div class="data-row">
-        <dt>Memory management</dt>
-        <dd>Physical and virtual memory management are not implemented.</dd>
-        <span class="state planned">NOT IMPLEMENTED</span>
+      <div class="implementation-row">
+        <dt>Physical and virtual memory management</dt>
+        <dd class="not-started">Not implemented</dd>
       </div>
-      <div class="data-row">
-        <dt>Interrupts and scheduling</dt>
-        <dd>Exception handling, interrupt management, and task scheduling are not implemented.</dd>
-        <span class="state planned">NOT IMPLEMENTED</span>
+      <div class="implementation-row">
+        <dt>Interrupt handling and scheduling</dt>
+        <dd class="not-started">Not implemented</dd>
       </div>
-      <div class="data-row">
-        <dt>Drivers and storage</dt>
-        <dd>Device discovery, hardware drivers, and filesystems are not implemented.</dd>
-        <span class="state planned">NOT IMPLEMENTED</span>
+      <div class="implementation-row">
+        <dt>Device drivers and storage</dt>
+        <dd class="not-started">Not implemented</dd>
       </div>
-      <div class="data-row">
-        <dt>JavaScript system runtime</dt>
-        <dd>Planned higher-level runtime and services; no runtime is included yet.</dd>
-        <span class="state planned">NOT IMPLEMENTED</span>
+      <div class="implementation-row">
+        <dt>JavaScript runtime and system services</dt>
+        <dd class="not-started">Not implemented</dd>
       </div>
     </dl>
   </section>
 
-  <section class="content-section" aria-labelledby="project-links">
-    <div class="section-label">
-      <h2 id="project-links">PROJECT DOCUMENTATION</h2>
-      <span>TECHNICAL REFERENCES</span>
+  <section class="section source-section" aria-labelledby="source">
+    <div class="section-heading">
+      <h2 id="source">Source repository</h2>
+      <a href="https://github.com/baguetteteam/os">baguetteteam/os</a>
     </div>
-    <div class="tile-grid">
-      <a class="tile" href="/architecture/">
-        <span class="tile-label">01 / DESIGN</span>
-        <div>
-          <strong class="tile-value">Architecture</strong>
-          <p class="tile-detail">Boot flow, kernel boundary, and planned system layers.</p>
-        </div>
-      </a>
-      <a class="tile" href="/build/">
-        <span class="tile-label">02 / DEVELOPMENT</span>
-        <div>
-          <strong class="tile-value">Build guide</strong>
-          <p class="tile-detail">Toolchain requirements and current build targets.</p>
-        </div>
-      </a>
-      <a class="tile dark wide" href="https://github.com/baguetteteam/os/blob/main/README.md">
-        <span class="tile-label">03 / REPOSITORY NOTES</span>
-        <div>
-          <strong class="tile-value">Read the source README</strong>
-          <p class="tile-detail">The repository is the source of truth for implementation.</p>
-        </div>
-      </a>
-    </div>
+    <ul class="source-list">
+      <li><a href="https://github.com/baguetteteam/os/tree/main/kernel">kernel/</a><span>Kernel entry point and framebuffer output</span></li>
+      <li><a href="https://github.com/baguetteteam/os/tree/main/include">include/</a><span>Limine protocol declarations</span></li>
+      <li><a href="https://github.com/baguetteteam/os/tree/main/docs">docs/</a><span>Architecture notes</span></li>
+      <li><a href="https://github.com/baguetteteam/os/blob/main/Makefile">Makefile</a><span>Kernel build and ELF inspection</span></li>
+    </ul>
   </section>
 </SiteLayout>
