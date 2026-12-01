@@ -26,12 +26,30 @@ import SiteLayout from "../layouts/SiteLayout.astro";
     <div class="os-visual" aria-hidden="true"><span class="os-visual-mark">B</span></div>
   </section>
 
-  <section class="home-bottom">
-    <div>
-      <p class="eyebrow">Organization</p>
-      <h2>Built by baguetteTeam.</h2>
-      <p>Follow public repositories and project development on GitHub.</p>
-      <a class="text-link" href="https://github.com/baguetteteam">Visit GitHub <span aria-hidden="true">›</span></a>
+  <section class="home-bottom" aria-labelledby="explore-heading">
+    <div class="home-bottom-inner">
+      <div class="home-bottom-copy">
+        <p class="eyebrow">Explore</p>
+        <h2 id="explore-heading">Go deeper.</h2>
+        <p>Project documentation and source code.</p>
+      </div>
+      <div class="home-bottom-links">
+        <a class="home-link-row" href="/architecture/">
+          <span class="home-link-title">Architecture</span>
+          <span class="home-link-description">Platform, boot sequence, and system layers</span>
+          <span class="home-link-arrow" aria-hidden="true">›</span>
+        </a>
+        <a class="home-link-row" href="/build/">
+          <span class="home-link-title">Build</span>
+          <span class="home-link-description">Requirements and build commands</span>
+          <span class="home-link-arrow" aria-hidden="true">›</span>
+        </a>
+        <a class="home-link-row" href="https://github.com/baguetteteam">
+          <span class="home-link-title">GitHub</span>
+          <span class="home-link-description">Organization and public repositories</span>
+          <span class="home-link-arrow" aria-hidden="true">›</span>
+        </a>
+      </div>
     </div>
   </section>
 </SiteLayout>
