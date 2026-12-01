@@ -37,7 +37,8 @@ a:focus-visible, summary:focus-visible { outline: 2px solid #06c; outline-offset
   font-size: 12px;
   color: rgba(0,0,0,.8);
 }
-.nav-brand { flex: 0 0 auto; font-size: 14px; font-weight: 600; letter-spacing: -.02em; }
+.nav-brand { flex: 0 0 auto; display: inline-flex; align-items: center; }
+.nav-brand img { display: block; width: auto; height: 26px; }
 .nav-links { display: flex; align-items: center; justify-content: center; gap: clamp(17px, 2.6vw, 34px); }
 .nav-links a, .nav-github { white-space: nowrap; transition: color .16s ease; }
 .nav-links a:hover, .nav-github:hover { color: var(--blue); }
