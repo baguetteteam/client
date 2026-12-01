@@ -98,7 +98,7 @@ a:focus-visible, summary:focus-visible { outline: 2px solid var(--accent); outli
 .text-link span { font-size: 1.25em; line-height: .8; }
 .text-link:hover { text-decoration: underline; text-underline-offset: 3px; }
 .feature-stage {
-  min-height: 500px;
+  min-height: 0;
   padding: 70px 24px 0;
   display: flex;
   flex-direction: column;
@@ -238,7 +238,7 @@ code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: .
   .product-nav-links a { font-size: 11px; }
   .product-nav-source { display: none; }
   .home-hero { min-height: 400px; padding-top: 95px; }
-  .feature-stage { min-height: 450px; padding-top: 60px; }
+  .feature-stage { min-height: 0; padding-top: 60px; }
   .os-visual { margin-top: 24px; height: 170px; }
   .os-visual-logo { width: min(300px, 88vw); height: 160px; }
   .current-grid { grid-template-columns: 1fr; gap: 24px; }
