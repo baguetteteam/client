@@ -1,0 +1,63 @@
+---
+import SiteLayout from "../layouts/SiteLayout.astro";
+---
+<SiteLayout
+  title="Architecture"
+  description="BaguetteOS architecture, boot sequence, and planned system layers."
+>
+  <section class="page-heading">
+    <p class="kicker">Technical documentation / 002</p>
+    <h1>Architecture</h1>
+    <p class="page-lead">
+      BaguetteOS is being developed from the boot boundary upward. The current
+      implementation is deliberately small; planned components are identified as such.
+    </p>
+  </section>
+
+  <section class="content-section" aria-labelledby="platform-target">
+    <div class="section-label">
+      <h2 id="platform-target">PLATFORM TARGET</h2>
+      <span>INITIAL CONFIGURATION</span>
+    </div>
+    <dl class="data-list">
+      <div class="data-row"><dt>Architecture</dt><dd>x86-64</dd><span class="state">TARGET</span></div>
+      <div class="data-row"><dt>Firmware</dt><dd>UEFI first; BIOS compatibility through Limine is a target.</dd><span class="state">TARGET</span></div>
+      <div class="data-row"><dt>Boot protocol</dt><dd>Limine</dd><span class="state">IN SOURCE</span></div>
+      <div class="data-row"><dt>Kernel language</dt><dd>Freestanding C</dd><span class="state">IN SOURCE</span></div>
+      <div class="data-row"><dt>First execution target</dt><dd>QEMU</dd><span class="state">TARGET</span></div>
+      <div class="data-row"><dt>Higher-level system</dt><dd>JavaScript runtime and services, planned above the native kernel boundary.</dd><span class="state planned">PLANNED</span></div>
+    </dl>
+  </section>
+
+  <section class="content-section" aria-labelledby="boot-sequence">
+    <div class="section-label">
+      <h2 id="boot-sequence">BOOT SEQUENCE</h2>
+      <span>CURRENT DESIGN</span>
+    </div>
+    <div class="steps">
+      <div class="step"><span class="step-number">01</span><strong>Firmware</strong><span>Starts the bootloader.</span></div>
+      <div class="step"><span class="step-number">02</span><strong>Limine</strong><span>Loads the kernel ELF and supplies boot responses.</span></div>
+      <div class="step"><span class="step-number">03</span><strong>Kernel entry</strong><span>Checks the base revision and framebuffer response.</span></div>
+      <div class="step"><span class="step-number">04</span><strong>Framebuffer</strong><span>Initializes a basic display and draws the boot mark.</span></div>
+      <div class="step"><span class="step-number">05</span><strong>Halt</strong><span>Stops execution. No scheduler exists yet.</span></div>
+    </div>
+  </section>
+
+  <section class="content-section" aria-labelledby="system-layers">
+    <div class="section-label">
+      <h2 id="system-layers">SYSTEM LAYERS</h2>
+      <span>PLANNED WORK</span>
+    </div>
+    <dl class="data-list">
+      <div class="data-row"><dt>Memory subsystem</dt><dd>Physical memory allocation and virtual memory management.</dd><span class="state planned">PLANNED</span></div>
+      <div class="data-row"><dt>Execution</dt><dd>Interrupt descriptor table, exception handling, scheduler, and task model.</dd><span class="state planned">PLANNED</span></div>
+      <div class="data-row"><dt>Hardware</dt><dd>Device discovery and drivers.</dd><span class="state planned">PLANNED</span></div>
+      <div class="data-row"><dt>Storage</dt><dd>Block-device support and filesystem layer.</dd><span class="state planned">PLANNED</span></div>
+      <div class="data-row"><dt>System runtime</dt><dd>JavaScript runtime, system services, and application model.</dd><span class="state planned">PLANNED</span></div>
+      <div class="data-row"><dt>User environment</dt><dd>Graphical interface and application environment.</dd><span class="state planned">PLANNED</span></div>
+    </dl>
+  </section>
+
+  <p class="note">This page distinguishes the current source tree from the intended architecture. A listed target is not evidence that the feature has been implemented.</p>
+  <p class="prose"><a class="text-link" href="https://github.com/baguetteteam/os/blob/main/docs/architecture.md">Read architecture notes in the source repository →</a></p>
+</SiteLayout>
