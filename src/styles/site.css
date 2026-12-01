@@ -98,7 +98,7 @@ a:focus-visible, summary:focus-visible { outline: 2px solid var(--accent); outli
 .text-link span { font-size: 1.25em; line-height: .8; }
 .text-link:hover { text-decoration: underline; text-underline-offset: 3px; }
 .feature-stage {
-  min-height: 620px;
+  min-height: 500px;
   padding: 70px 24px 0;
   display: flex;
   flex-direction: column;
@@ -132,8 +132,8 @@ a:focus-visible, summary:focus-visible { outline: 2px solid var(--accent); outli
 .os-visual {
   position: relative;
   width: min(760px, 92vw);
-  height: 280px;
-  margin-top: 35px;
+  height: 200px;
+  margin-top: 24px;
   display: grid;
   place-items: center;
   overflow: hidden;
@@ -142,7 +142,7 @@ a:focus-visible, summary:focus-visible { outline: 2px solid var(--accent); outli
 .os-visual-logo {
   display: block;
   width: min(360px, 82vw);
-  height: 250px;
+  height: 180px;
   object-fit: contain;
   filter: drop-shadow(0 0 34px rgba(224,167,126,.24));
 }
@@ -238,9 +238,9 @@ code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: .
   .product-nav-links a { font-size: 11px; }
   .product-nav-source { display: none; }
   .home-hero { min-height: 400px; padding-top: 95px; }
-  .feature-stage { min-height: 550px; padding-top: 60px; }
-   .os-visual { margin-top: 35px; height: 210px; }
-  .os-visual-logo { width: min(300px, 88vw); height: 190px; }
+  .feature-stage { min-height: 450px; padding-top: 60px; }
+  .os-visual { margin-top: 24px; height: 170px; }
+  .os-visual-logo { width: min(300px, 88vw); height: 160px; }
   .current-grid { grid-template-columns: 1fr; gap: 24px; }
   .boot-path { grid-template-columns: 1fr; }
   .boot-path li, .boot-path li + li { min-height: 0; padding: 12px 0; border-left: 0; border-top-width: 1px; }
@@ -333,7 +333,7 @@ code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: .
 }
 .nav-links a[aria-current="page"] { color: var(--text); }
 .site-main:focus { outline: none; }
-.home-bottom { min-height: 300px; padding: 72px 24px 36px; }
+.home-bottom { min-height: 300px; padding: 72px 24px 78px; }
 .home-bottom-inner {
   width: min(100%, 900px);
   margin: 0 auto;
@@ -374,7 +374,7 @@ code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: .
   .home-bottom-inner { grid-template-columns: 1fr; gap: 28px; }
 }
 @media (max-width: 480px) {
-  .home-bottom { padding: 58px 24px 36px; }
+  .home-bottom { padding: 58px 24px 64px; }
   .home-link-row { grid-template-columns: 1fr 16px; gap: 4px 12px; padding: 12px 0; }
   .home-link-title { grid-column: 1; }
   .home-link-description { grid-column: 1; }
