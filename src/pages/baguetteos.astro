@@ -1,0 +1,61 @@
+---
+import SiteLayout from "../layouts/SiteLayout.astro";
+---
+<SiteLayout
+  title="baguetteOS"
+  siteName="baguetteOS"
+  description="An experimental x86-64 operating system by baguetteTeam."
+>
+  <section class="page-intro">
+    <p class="eyebrow"><a href="/">baguetteTeam</a> / Projects</p>
+    <h1>baguetteOS</h1>
+    <p>
+      An experimental x86-64 operating system, built from a small freestanding
+      kernel toward a native system with higher-level services and a user environment.
+    </p>
+  </section>
+
+  <section class="section current-section" aria-labelledby="current-state">
+    <div class="section-heading">
+      <h2 id="current-state">Current implementation</h2>
+      <a href="https://github.com/baguetteteam/os">Source repository</a>
+    </div>
+    <div class="current-grid">
+      <div class="current-copy">
+        <p class="status-line"><span class="status-dot"></span> Early kernel foundation</p>
+        <p>
+          The kernel contains a Limine entry path and a basic framebuffer renderer.
+          It validates the boot protocol response, clears the display, draws the
+          baguetteOS wordmark, and halts.
+        </p>
+        <p class="muted">
+          This is the initial kernel bootstrap, not a complete or interactive operating system.
+        </p>
+      </div>
+      <dl class="system-facts">
+        <div><dt>Architecture</dt><dd>x86-64</dd></div>
+        <div><dt>Boot protocol</dt><dd>Limine</dd></div>
+        <div><dt>Kernel</dt><dd>Freestanding C</dd></div>
+        <div><dt>Build output</dt><dd><code>kernel.elf</code></dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="documentation">
+    <div class="section-heading">
+      <h2 id="documentation">Documentation</h2>
+    </div>
+    <div class="project-list">
+      <a class="project-entry" href="/architecture/">
+        <span class="project-name">Architecture</span>
+        <span class="project-description">Platform target, boot sequence, and system layers.</span>
+        <span class="project-arrow" aria-hidden="true">→</span>
+      </a>
+      <a class="project-entry" href="/build/">
+        <span class="project-name">Build</span>
+        <span class="project-description">Requirements and commands for the current kernel source.</span>
+        <span class="project-arrow" aria-hidden="true">→</span>
+      </a>
+    </div>
+  </section>
+</SiteLayout>
