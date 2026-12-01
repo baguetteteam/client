@@ -1,0 +1,52 @@
+---
+import "../styles/site.css";
+
+const {
+  title = "BaguetteOS",
+  description = "An experimental x86-64 operating system project."
+} = Astro.props;
+
+const currentPath = Astro.url.pathname;
+const navigation = [
+  { label: "OVERVIEW", href: "/" },
+  { label: "ARCHITECTURE", href: "/architecture/" },
+  { label: "BUILD", href: "/build/" }
+];
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light" />
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#f2f2f2" />
+    <title>{title} · BaguetteOS</title>
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="wordmark" href="/" aria-label="BaguetteOS overview">
+        <span class="wordmark-mark" aria-hidden="true">B</span>
+        <span>baguetteOS</span>
+      </a>
+      <nav class="site-nav" aria-label="Main navigation">
+        {navigation.map((item) => (
+          <a
+            href={item.href}
+            aria-current={currentPath === item.href ? "page" : undefined}
+          >{item.label}</a>
+        ))}
+        <a href="https://github.com/baguetteteam/os">SOURCE <span aria-hidden="true">↗</span></a>
+      </nav>
+    </header>
+
+    <main>
+      <slot />
+    </main>
+
+    <footer class="site-footer">
+      <span>BAGUETTEOS</span>
+      <span>OPEN DEVELOPMENT · x86-64</span>
+    </footer>
+  </body>
+</html>
