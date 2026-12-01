@@ -33,14 +33,7 @@ const globalLinks = [
     <title>{documentTitle}</title>
   </head>
   <body>
-    <svg class="filter-defs" aria-hidden="true" focusable="false">
-      <defs>
-        <filter id="skip-glass-filter" x="-10%" y="-10%" width="120%" height="120%">
-          <feTurbulence type="fractalNoise" baseFrequency="0.018 0.035" numOctaves="2" seed="7" result="glass-noise" />
-          <feDisplacementMap in="SourceGraphic" in2="glass-noise" scale="2.5" xChannelSelector="R" yChannelSelector="G" />
-        </filter>
-      </defs>
-    </svg>
+    <svg class="filter-defs" aria-hidden="true" focusable="false"><defs id="liquid-glass-defs"></defs></svg>
     <a class="skip-link" href="#main-content">Skip to content</a>
     <header class="global-nav">
       <nav class="nav-inner" aria-label="Global navigation">
@@ -93,5 +86,130 @@ const globalLinks = [
         </div>
       </div>
     </footer>
+    <script is:inline>
+      (() => {
+        const link = document.querySelector(".skip-link");
+        const defs = document.getElementById("liquid-glass-defs");
+        if (!link || !defs) return;
+
+        const ns = "http://www.w3.org/2000/svg";
+        const make = (tag, attrs) => {
+          const node = document.createElementNS(ns, tag);
+          for (const [key, value] of Object.entries(attrs)) node.setAttribute(key, value);
+          return node;
+        };
+
+        const buildMap = (width, height, radius, bezel, profile) => {
+          const canvas = document.createElement("canvas");
+          canvas.width = width;
+          canvas.height = height;
+          const context = canvas.getContext("2d");
+          const pixels = context.createImageData(width, height);
+          const data = pixels.data;
+          const halfWidth = width / 2;
+          const halfHeight = height / 2;
+          radius = Math.min(radius, halfWidth, halfHeight);
+          bezel = Math.max(1, Math.min(bezel, Math.min(halfWidth, halfHeight)));
+
+          for (let y = 0; y < height; y++) {
+            for (let x = 0; x < width; x++) {
+              const px = x + 0.5 - halfWidth;
+              const py = y + 0.5 - halfHeight;
+              const qx = Math.abs(px) - (halfWidth - radius);
+              const qy = Math.abs(py) - (halfHeight - radius);
+              const ox = Math.max(qx, 0);
+              const oy = Math.max(qy, 0);
+              const distance = Math.sqrt(ox * ox + oy * oy) + Math.min(Math.max(qx, qy), 0) - radius;
+              let red = 128;
+              let green = 128;
+
+              if (distance < 0) {
+                const depth = -distance;
+                if (depth < bezel) {
+                  const magnitude = Math.pow(1 - depth / bezel, profile);
+                  let nx;
+                  let ny;
+                  if (qx > 0 && qy > 0) {
+                    const length = Math.sqrt(qx * qx + qy * qy) || 1;
+                    nx = (px < 0 ? -1 : 1) * qx / length;
+                    ny = (py < 0 ? -1 : 1) * qy / length;
+                  } else if (qx > qy) {
+                    nx = px < 0 ? -1 : 1;
+                    ny = 0;
+                  } else {
+                    nx = 0;
+                    ny = py < 0 ? -1 : 1;
+                  }
+                  red = 128 - nx * magnitude * 127;
+                  green = 128 - ny * magnitude * 127;
+                }
+              }
+
+              const index = (y * width + x) * 4;
+              data[index] = red;
+              data[index + 1] = green;
+              data[index + 2] = 128;
+              data[index + 3] = 255;
+            }
+          }
+
+          context.putImageData(pixels, 0, 0);
+          return canvas.toDataURL("image/png");
+        };
+
+        const id = "skip-liquid-glass";
+        const filter = make("filter", {
+          id,
+          x: "0",
+          y: "0",
+          width: "100%",
+          height: "100%",
+          "color-interpolation-filters": "sRGB"
+        });
+        const image = make("feImage", {
+          x: "0",
+          y: "0",
+          preserveAspectRatio: "none",
+          result: "map"
+        });
+        const displacement = make("feDisplacementMap", {
+          in: "SourceGraphic",
+          in2: "map",
+          xChannelSelector: "R",
+          yChannelSelector: "G",
+          scale: "46",
+          result: "displaced"
+        });
+        const saturation = make("feColorMatrix", {
+          in: "displaced",
+          type: "saturate",
+          values: "1.4"
+        });
+        filter.append(image, displacement, saturation);
+        defs.append(filter);
+
+        const refresh = () => {
+          const width = Math.round(link.offsetWidth);
+          const height = Math.round(link.offsetHeight);
+          if (width < 4 || height < 4) return;
+          const style = getComputedStyle(link);
+          const radius = parseFloat(style.borderTopLeftRadius) || 0;
+          const map = buildMap(width, height, radius, 28, 2.2);
+          image.setAttribute("href", map);
+          image.setAttribute("width", String(width));
+          image.setAttribute("height", String(height));
+          const effect = /Chrome\\//.test(navigator.userAgent)
+            ? "saturate(1.4) url(#" + id + ")"
+            : "blur(2px) saturate(1.4)";
+          link.style.backdropFilter = effect;
+          link.style.webkitBackdropFilter = effect;
+        };
+
+        if ("ResizeObserver" in window) {
+          new ResizeObserver(refresh).observe(link);
+        }
+        refresh();
+      })();
+    </script>
   </body>
 </html>
