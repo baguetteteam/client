@@ -10,6 +10,12 @@ const {
 const currentPath = Astro.url.pathname;
 const isOSPage = ["/baguetteos/", "/architecture/", "/build/"].includes(currentPath);
 const isDocsPage = ["/architecture/", "/build/"].includes(currentPath);
+const globalLinks = [
+  { href: "/", label: "Overview" },
+  { href: "/baguetteos/", label: "baguetteOS" },
+  { href: "/architecture/", label: "Architecture" },
+  { href: "/build/", label: "Build" }
+];
 ---
 <!doctype html>
 <html lang="en">
@@ -19,26 +25,29 @@ const isDocsPage = ["/architecture/", "/build/"].includes(currentPath);
     <meta name="color-scheme" content="light" />
     <meta name="description" content={description} />
     <meta name="theme-color" content="#f5f5f7" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta name="twitter:card" content="summary" />
     <title>{title} — {siteName}</title>
   </head>
   <body>
+    <a class="skip-link" href="#main-content">Skip to content</a>
     <header class="global-nav">
       <nav class="nav-inner" aria-label="Global navigation">
         <a class="nav-brand" href="/">baguetteTeam</a>
         <div class="nav-links">
-          <a href="/">Overview</a>
-          <a href="/baguetteos/">baguetteOS</a>
-          <a href="/architecture/">Architecture</a>
-          <a href="/build/">Build</a>
+          {globalLinks.map((item) => (
+            <a href={item.href} aria-current={currentPath === item.href ? "page" : undefined}>{item.label}</a>
+          ))}
         </div>
         <a class="nav-github" href={isOSPage ? "https://github.com/baguetteteam/os" : "https://github.com/baguetteteam"}>GitHub</a>
         <details class="mobile-nav">
           <summary aria-label="Open navigation"><span></span><span></span></summary>
           <div class="mobile-nav-panel">
-            <a href="/">Overview</a>
-            <a href="/baguetteos/">baguetteOS</a>
-            <a href="/architecture/">Architecture</a>
-            <a href="/build/">Build</a>
+            {globalLinks.map((item) => (
+              <a href={item.href} aria-current={currentPath === item.href ? "page" : undefined}>{item.label}</a>
+            ))}
             <a href="https://github.com/baguetteteam">GitHub</a>
           </div>
         </details>
@@ -59,7 +68,7 @@ const isDocsPage = ["/architecture/", "/build/"].includes(currentPath);
       </div>
     )}
 
-    <main class:list={["site-main", { "docs-main": isDocsPage }]}>
+    <main id="main-content" class:list={["site-main", { "docs-main": isDocsPage }]} tabindex="-1">
       <slot />
     </main>
 
@@ -69,6 +78,8 @@ const isDocsPage = ["/architecture/", "/build/"].includes(currentPath);
         <div class="footer-links">
           <a href="/">baguetteTeam</a>
           <a href="/baguetteos/">baguetteOS</a>
+          <a href="/architecture/">Architecture</a>
+          <a href="/build/">Build</a>
           <a href="https://github.com/baguetteteam">GitHub</a>
         </div>
       </div>
