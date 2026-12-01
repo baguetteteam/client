@@ -264,3 +264,68 @@ code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: .
   html { scroll-behavior: auto; }
   *, *::before, *::after { transition-duration: .01ms !important; }
 }
+
+
+/* Navigation and homepage exploration */
+.skip-link {
+  position: fixed;
+  z-index: 100;
+  top: 8px;
+  left: 8px;
+  padding: 10px 14px;
+  transform: translateY(-160%);
+  border-radius: 4px;
+  background: #1d1d1f;
+  color: #fff;
+  font-size: 13px;
+}
+.skip-link:focus { transform: translateY(0); }
+.nav-links a[aria-current="page"] { color: #1d1d1f; }
+.site-main:focus { outline: none; }
+.home-bottom { min-height: 300px; padding: 72px 24px 78px; }
+.home-bottom-inner {
+  width: min(100%, 900px);
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: minmax(220px, .8fr) minmax(0, 1.2fr);
+  align-items: start;
+  gap: 64px;
+  text-align: left;
+}
+.home-bottom-copy h2 {
+  margin: 0;
+  font-size: clamp(30px, 4vw, 42px);
+  line-height: 1.1;
+  letter-spacing: -.045em;
+  font-weight: 600;
+}
+.home-bottom-copy > p:not(.eyebrow) {
+  margin: 12px 0 0;
+  color: var(--secondary);
+  font-size: 16px;
+  line-height: 1.5;
+}
+.home-bottom-links { border-top: 1px solid #d2d2d7; }
+.home-link-row {
+  min-height: 64px;
+  display: grid;
+  grid-template-columns: minmax(100px, .7fr) minmax(0, 1.3fr) 16px;
+  align-items: center;
+  gap: 14px;
+  border-bottom: 1px solid #e5e5ea;
+}
+.home-link-title { color: var(--blue); font-size: 15px; }
+.home-link-description { color: var(--secondary); font-size: 13px; line-height: 1.4; }
+.home-link-arrow { color: var(--blue); text-align: right; font-size: 20px; }
+.home-link-row:hover .home-link-title { text-decoration: underline; text-underline-offset: 3px; }
+
+@media (max-width: 700px) {
+  .home-bottom-inner { grid-template-columns: 1fr; gap: 28px; }
+}
+@media (max-width: 480px) {
+  .home-bottom { padding: 58px 24px 64px; }
+  .home-link-row { grid-template-columns: 1fr 16px; gap: 4px 12px; padding: 12px 0; }
+  .home-link-title { grid-column: 1; }
+  .home-link-description { grid-column: 1; }
+  .home-link-arrow { grid-column: 2; grid-row: 1 / span 2; }
+}
