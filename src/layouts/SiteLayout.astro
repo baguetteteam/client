@@ -33,6 +33,14 @@ const globalLinks = [
     <title>{documentTitle}</title>
   </head>
   <body>
+    <svg class="filter-defs" aria-hidden="true" focusable="false">
+      <defs>
+        <filter id="skip-glass-filter" x="-10%" y="-10%" width="120%" height="120%">
+          <feTurbulence type="fractalNoise" baseFrequency="0.018 0.035" numOctaves="2" seed="7" result="glass-noise" />
+          <feDisplacementMap in="SourceGraphic" in2="glass-noise" scale="2.5" xChannelSelector="R" yChannelSelector="G" />
+        </filter>
+      </defs>
+    </svg>
     <a class="skip-link" href="#main-content">Skip to content</a>
     <header class="global-nav">
       <nav class="nav-inner" aria-label="Global navigation">
