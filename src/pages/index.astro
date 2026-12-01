@@ -5,31 +5,39 @@ import SiteLayout from "../layouts/SiteLayout.astro";
   title="baguetteTeam"
   description="The official website of baguetteTeam and its projects."
 >
-  <section class="intro team-intro">
-    <h1>baguetteTeam</h1>
-    <p>Love the BAGUETTE</p>
-  </section>
-
-  <section class="section" id="projects" aria-labelledby="projects-heading">
-    <div class="section-heading">
-      <h2 id="projects-heading">Projects</h2>
-    </div>
-    <div class="project-list">
-      <a class="project-entry" href="/baguetteos/">
-        <span class="project-name">baguetteOS</span>
-        <span class="project-description">An experimental x86-64 operating system.</span>
-        <span class="project-arrow" aria-hidden="true">→</span>
-      </a>
+  <section class="home-hero">
+    <div class="hero-copy">
+      <h1>baguetteTeam</h1>
+      <p>Love the BAGUETTE</p>
+      <a class="text-link" href="https://github.com/baguetteteam">Explore baguetteTeam <span aria-hidden="true">›</span></a>
     </div>
   </section>
 
-  <section class="section organization-section" aria-labelledby="organization">
-    <div class="section-heading">
-      <h2 id="organization">Organization</h2>
-      <a href="https://github.com/baguetteteam">GitHub</a>
+  <section class="feature-stage os-stage" aria-labelledby="os-heading">
+    <div class="feature-copy">
+      <p class="eyebrow">A project by baguetteTeam</p>
+      <h2 id="os-heading">baguetteOS</h2>
+      <p>An experimental x86-64 operating system.</p>
+      <div class="feature-actions">
+        <a class="button-primary" href="/baguetteos/">Explore baguetteOS</a>
+        <a class="text-link" href="https://github.com/baguetteteam/os">View source <span aria-hidden="true">›</span></a>
+      </div>
     </div>
-    <p class="organization-copy">
-      Follow baguetteTeam's public repositories and project development on GitHub.
-    </p>
+    <div class="os-visual" aria-hidden="true">
+      <div class="os-visual-screen">
+        <div class="os-visual-mark">B</div>
+        <div class="os-visual-line"></div>
+        <div class="os-visual-line short"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="home-bottom">
+    <div>
+      <p class="eyebrow">Organization</p>
+      <h2>Built by baguetteTeam.</h2>
+      <p>Follow public repositories and project development on GitHub.</p>
+      <a class="text-link" href="https://github.com/baguetteteam">Visit GitHub <span aria-hidden="true">›</span></a>
+    </div>
   </section>
 </SiteLayout>
