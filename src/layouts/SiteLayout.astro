@@ -10,20 +10,7 @@ const {
 const currentPath = Astro.url.pathname;
 const isTeamHome = currentPath === "/";
 const isOSPage = currentPath === "/baguetteos/" || currentPath === "/architecture/" || currentPath === "/build/";
-const navigation = isTeamHome
-  ? [
-      { label: "Projects", href: "#projects" },
-      { label: "GitHub", href: "https://github.com/baguetteteam" }
-    ]
-  : [
-      { label: "Team", href: "/" },
-      { label: "baguetteOS", href: "/baguetteos/" },
-      ...(isOSPage ? [
-        { label: "Architecture", href: "/architecture/" },
-        { label: "Build", href: "/build/" },
-        { label: "Source", href: "https://github.com/baguetteteam/os" }
-      ] : [])
-    ];
+const isDocsPage = currentPath === "/architecture/" || currentPath === "/build/";
 ---
 <!doctype html>
 <html lang="en">
@@ -32,41 +19,78 @@ const navigation = isTeamHome
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="color-scheme" content="light" />
     <meta name="description" content={description} />
-    <meta name="theme-color" content="#f3f2ee" />
+    <meta name="theme-color" content="#c7d7e8" />
     <title>{title} — {siteName}</title>
   </head>
   <body>
-    <header class="site-header">
-      <a class="brand" href="/" aria-label="baguetteTeam home">
-        <svg class="brand-mark" viewBox="0 0 48 48" aria-hidden="true">
-          <path d="M6.7 34.1c-2.2-2.8.6-9.4 6.1-15.8C19.3 10.7 30 5.4 37.2 8.3c6.8 2.8 4.6 10.8-1.1 18.1-5.8 7.4-16.7 13.1-23.5 11.2-2.6-.7-4.6-1.8-5.9-3.5Z" fill="currentColor" />
-          <path d="m15.2 17.8 5.1 3.1m2.5-8.1 5.3 3.1m-1.2 11.2 5.4 3.1" fill="none" stroke="#f3f2ee" stroke-width="2.4" stroke-linecap="round" />
-        </svg>
-        <span>baguetteTeam</span>
-      </a>
-      <nav class="site-nav" aria-label="Main navigation">
-        {navigation.map((item) => (
-          <a
-            href={item.href}
-            aria-current={currentPath === item.href ? "page" : undefined}
-          >{item.label}</a>
-        ))}
-      </nav>
-    </header>
+    <div class="desktop">
+      <div class="app-window">
+        <header class="window-titlebar">
+          <div class="window-controls" aria-hidden="true">
+            <span class="control-close"></span>
+            <span class="control-minimize"></span>
+            <span class="control-zoom"></span>
+          </div>
+          <span class="window-title">{title}</span>
+          <span class="titlebar-balance" aria-hidden="true"></span>
+        </header>
 
-    <main>
-      <slot />
-    </main>
+        <div class="window-toolbar">
+          <a class="toolbar-home" href="/" aria-label="baguetteTeam home">
+            <svg class="brand-mark" viewBox="0 0 48 48" aria-hidden="true">
+              <path d="M6.7 34.1c-2.2-2.8.6-9.4 6.1-15.8C19.3 10.7 30 5.4 37.2 8.3c6.8 2.8 4.6 10.8-1.1 18.1-5.8 7.4-16.7 13.1-23.5 11.2-2.6-.7-4.6-1.8-5.9-3.5Z" fill="currentColor" />
+              <path d="m15.2 17.8 5.1 3.1m2.5-8.1 5.3 3.1m-1.2 11.2 5.4 3.1" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" />
+            </svg>
+            <span>baguetteTeam</span>
+          </a>
+          <div class="toolbar-divider"></div>
+          <span class="toolbar-location">{isTeamHome ? "Organization" : isDocsPage ? "baguetteOS / Documentation" : "Projects / baguetteOS"}</span>
+          <a class="toolbar-action" href={isOSPage ? "https://github.com/baguetteteam/os" : "https://github.com/baguetteteam"}>
+            {isOSPage ? "View Source" : "GitHub"}
+          </a>
+        </div>
 
-    <footer class="site-footer">
-      <a class="footer-brand" href="https://github.com/baguetteteam">
-        <svg class="footer-mark" viewBox="0 0 48 48" aria-hidden="true">
-          <path d="M6.7 34.1c-2.2-2.8.6-9.4 6.1-15.8C19.3 10.7 30 5.4 37.2 8.3c6.8 2.8 4.6 10.8-1.1 18.1-5.8 7.4-16.7 13.1-23.5 11.2-2.6-.7-4.6-1.8-5.9-3.5Z" fill="currentColor" />
-          <path d="m15.2 17.8 5.1 3.1m2.5-8.1 5.3 3.1m-1.2 11.2 5.4 3.1" fill="none" stroke="#f3f2ee" stroke-width="2.4" stroke-linecap="round" />
-        </svg>
-        <span>baguetteTeam</span>
-      </a>
-      <p>Love the BAGUETTE</p>
-    </footer>
+        <div class="window-workspace">
+          <aside class="sidebar" aria-label="Site navigation">
+            <div class="sidebar-group">
+              <h2>PLACES</h2>
+              <a class:list={["sidebar-item", { selected: isTeamHome }]} href="/" aria-current={isTeamHome ? "page" : undefined}>
+                <span class="sidebar-icon home-icon" aria-hidden="true"></span>
+                <span>baguetteTeam</span>
+              </a>
+            </div>
+            <div class="sidebar-group">
+              <h2>PROJECTS</h2>
+              <a class:list={["sidebar-item", { selected: currentPath === "/baguetteos/" }]} href="/baguetteos/" aria-current={currentPath === "/baguetteos/" ? "page" : undefined}>
+                <span class="sidebar-icon project-icon" aria-hidden="true"></span>
+                <span>baguetteOS</span>
+              </a>
+              {isOSPage && (
+                <div class="sidebar-nested">
+                  <a class:list={["sidebar-item", "nested-item", { selected: currentPath === "/architecture/" }]} href="/architecture/" aria-current={currentPath === "/architecture/" ? "page" : undefined}>Architecture</a>
+                  <a class:list={["sidebar-item", "nested-item", { selected: currentPath === "/build/" }]} href="/build/" aria-current={currentPath === "/build/" ? "page" : undefined}>Build</a>
+                </div>
+              )}
+            </div>
+            <div class="sidebar-group sidebar-bottom">
+              <h2>WEB</h2>
+              <a class="sidebar-item" href={isOSPage ? "https://github.com/baguetteteam/os" : "https://github.com/baguetteteam"}>
+                <span class="sidebar-icon web-icon" aria-hidden="true"></span>
+                <span>GitHub</span>
+              </a>
+            </div>
+          </aside>
+
+          <main class="content-pane">
+            <slot />
+          </main>
+        </div>
+
+        <footer class="window-statusbar">
+          <span>{siteName}</span>
+          <span>Love the BAGUETTE</span>
+        </footer>
+      </div>
+    </div>
   </body>
 </html>
