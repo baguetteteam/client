@@ -329,3 +329,5 @@ code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: .
   .home-link-description { grid-column: 1; }
   .home-link-arrow { grid-column: 2; grid-row: 1 / span 2; }
 }
+
+.home-bottom > .home-bottom-inner { width: min(100%, 900px); }
