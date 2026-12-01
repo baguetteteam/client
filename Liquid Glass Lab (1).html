@@ -1,0 +1,581 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Liquid Glass Lab</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Noto+Sans+KR:wght@400;500;700&family=Space+Grotesk:wght@500;700&display=swap">
+<style>
+/* Layout: 포스터형 무대(stage) 위에 드래그 가능한 유리 렌즈가 뜨고, 아래로 설정 패널 → 구성 요소 무대 → 구현 원리 순서의 단일 컬럼 */
+:root{
+  --font-display:'Space Grotesk','Noto Sans KR',system-ui,sans-serif;
+  --font-body:'Inter','Noto Sans KR',system-ui,sans-serif;
+  --font-mono:ui-monospace,'SF Mono',Menlo,Consolas,monospace;
+  --bg:#E3EBED;
+  --surface:#F7FAFB;
+  --ink:#0D1A1F;
+  --muted:#4A5F66;
+  --line:rgba(13,26,31,.16);
+  --accent:#2447E0;
+  --coral:#FF5B3A;
+  --sun:#FFC83D;
+  --teal:#10B3A2;
+  --blue:#2D5BFF;
+  --pink:#F46CA9;
+  --glass-tint:rgba(255,255,255,.40);
+  --track:rgba(13,26,31,.22);
+  --grid:rgba(13,26,31,.18);
+  --la:135deg;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#0A1317;
+    --surface:#111D22;
+    --ink:#EAF3F4;
+    --muted:#9BB0B6;
+    --line:rgba(234,243,244,.18);
+    --accent:#7C97FF;
+    --glass-tint:rgba(8,16,20,.44);
+    --track:rgba(234,243,244,.28);
+    --grid:rgba(234,243,244,.16);
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0A1317;
+  --surface:#111D22;
+  --ink:#EAF3F4;
+  --muted:#9BB0B6;
+  --line:rgba(234,243,244,.18);
+  --accent:#7C97FF;
+  --glass-tint:rgba(8,16,20,.44);
+  --track:rgba(234,243,244,.28);
+  --grid:rgba(234,243,244,.16);
+  color-scheme:dark;
+}
+
+*{box-sizing:border-box}
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--ink);
+  font-family:var(--font-body);
+  font-size:15px;
+  line-height:1.6;
+  padding-block:20px 56px;
+  padding-left:max(16px,env(safe-area-inset-left,0px));
+  padding-right:max(16px,env(safe-area-inset-right,0px));
+}
+.wrap{max-width:1120px;margin:0 auto;display:flex;flex-direction:column;gap:20px}
+h1,h2,h3,p{margin:0}
+h2{font-family:var(--font-display);font-weight:700;font-size:22px;letter-spacing:-.01em;text-wrap:balance}
+button{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+
+/* 상단 바 */
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.brand{font-family:var(--font-display);font-weight:700;font-size:17px;letter-spacing:-.01em}
+.chip{display:inline-flex;align-items:center;gap:8px;font-family:var(--font-mono);font-size:12px;color:var(--muted);padding:5px 12px;border:1px solid var(--line);border-radius:999px;background:var(--surface)}
+.chip::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--coral)}
+.chip[data-mode="on"]::before{background:var(--teal)}
+
+/* 무대 */
+.stage{position:relative;overflow:hidden;border-radius:24px;background:var(--bg);border:1px solid var(--line)}
+.hero{height:clamp(540px,70vh,640px)}
+.hero .layer{position:absolute;pointer-events:none}
+.dots{left:0;top:0;width:72%;height:100%;background:radial-gradient(circle,var(--grid) 1.4px,transparent 1.8px) 0 0/22px 22px}
+.ruler{left:0;top:0;width:70%;height:16px;background:
+  repeating-linear-gradient(90deg,var(--ink) 0 1.5px,transparent 1.5px 50px) 0 0/100% 16px no-repeat,
+  repeating-linear-gradient(90deg,var(--ink) 0 1px,transparent 1px 10px) 0 0/100% 8px no-repeat;opacity:.55}
+.stripes{right:0;top:0;bottom:0;width:30%;background:repeating-linear-gradient(90deg,var(--coral) 0 26px,var(--sun) 26px 52px,var(--teal) 52px 78px)}
+.sun{right:6%;top:9%;width:clamp(110px,19vw,230px);aspect-ratio:1;border-radius:50%;background:var(--sun);box-shadow:0 0 0 10px var(--bg);animation:drift 11s ease-in-out infinite alternate}
+.slab{right:0;bottom:0;width:46%;height:30%;background:var(--blue)}
+.ring{left:38%;bottom:19%;width:clamp(100px,14vw,160px);aspect-ratio:1;border-radius:50%;border:clamp(14px,2vw,22px) solid var(--pink)}
+.scan{top:0;bottom:0;left:4%;width:3px;background:var(--ink);opacity:.75;animation:scan 9s linear infinite alternate}
+@keyframes drift{from{transform:translateX(-90px)}to{transform:translateX(40px)}}
+@keyframes scan{from{left:4%}to{left:94%}}
+
+.hero-copy{position:absolute;left:clamp(16px,4vw,44px);top:clamp(34px,6vw,64px);width:min(64%,660px);pointer-events:none}
+.hero-copy h1{font-family:var(--font-display);font-weight:700;font-size:clamp(56px,14vw,176px);line-height:.88;letter-spacing:-.045em}
+.hero-copy h1 span{display:block}
+.hero-copy h1 .outline{color:transparent;-webkit-text-stroke:3px var(--ink)}
+.lede{margin-top:18px;max-width:34ch;font-size:15px;font-weight:500;line-height:1.55}
+.hint{position:absolute;z-index:6;left:16px;bottom:16px;max-width:calc(100% - 32px);background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:10px 14px;font-size:13px}
+.hint code{display:block;margin-top:2px;font-family:var(--font-mono);font-size:12px;color:var(--muted)}
+
+/* 유리 공통 */
+.glass{
+  position:relative;
+  background:var(--tint-bg,var(--glass-tint));
+  border-radius:var(--r,28px);
+  box-shadow:
+    0 12px 32px rgba(0,0,0,.20),
+    0 2px 6px rgba(0,0,0,.12),
+    inset 0 0 0 1px rgba(255,255,255,.12),
+    inset 0 -8px 18px -8px rgba(255,255,255,.28),
+    inset 0 8px 18px -8px rgba(0,0,0,.18);
+}
+.glass::before{
+  content:"";position:absolute;inset:0;border-radius:inherit;padding:1.5px;pointer-events:none;
+  background:linear-gradient(var(--la),rgba(255,255,255,var(--spec,.85)) 0%,rgba(255,255,255,0) 30%,rgba(255,255,255,0) 62%,rgba(255,255,255,calc(var(--spec,.85)*.6)) 100%);
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
+  -webkit-mask-composite:xor;
+  mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);
+  mask-composite:exclude;
+}
+.glass::after{
+  content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;
+  background:linear-gradient(var(--la),rgba(255,255,255,calc(var(--spec,.85)*.22)),rgba(255,255,255,0) 46%);
+}
+.glass>*{position:relative;z-index:1}
+
+.lens{
+  position:absolute;z-index:5;left:0;top:0;width:220px;height:220px;border-radius:110px;
+  --tint-bg:rgba(255,255,255,var(--tint,.1));
+  cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;
+}
+.lens.is-drag{cursor:grabbing;--spec:1}
+
+/* 설정 패널 */
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:20px;display:grid;gap:22px 32px;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr))}
+.panel-head{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:12px 20px;flex-wrap:wrap}
+.seg{display:inline-flex;padding:3px;border:1px solid var(--line);border-radius:999px;gap:2px}
+.seg button{border:0;background:transparent;padding:6px 16px;border-radius:999px;cursor:pointer;font-size:13px;font-weight:500}
+.seg button[aria-checked="true"]{background:var(--ink);color:var(--bg)}
+.btn-ghost{border:1px solid var(--line);background:transparent;border-radius:999px;padding:6px 16px;font-size:13px;font-weight:500;cursor:pointer}
+.btn-ghost:hover{background:var(--bg)}
+.head-tools{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.field{display:flex;flex-direction:column;gap:6px;min-width:0}
+.field-row{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-size:13px;font-weight:500}
+.field output{font-family:var(--font-mono);font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}
+.field input[type="range"]{width:100%;accent-color:var(--accent);margin:0;min-height:24px}
+
+/* 구성 요소 무대 */
+.demo{padding:clamp(18px,4vw,36px);display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:28px 24px;align-items:center;min-height:380px;
+  background:linear-gradient(var(--grid) 1px,transparent 1px) 0 0/34px 34px,linear-gradient(90deg,var(--grid) 1px,transparent 1px) 0 0/34px 34px,var(--bg)}
+.demo .shape{position:absolute;pointer-events:none}
+.demo .s1{left:5%;top:10%;width:210px;height:210px;border-radius:50%;background:var(--sun)}
+.demo .s2{right:7%;top:6%;width:250px;height:110px;border-radius:55px;background:var(--pink)}
+.demo .s3{left:34%;bottom:-36px;width:330px;height:130px;background:var(--teal)}
+.demo .s4{right:4%;bottom:12%;width:120px;height:120px;border-radius:50%;border:18px solid var(--coral)}
+.demo-col{position:relative;z-index:1;display:flex;flex-direction:column;gap:28px;min-width:0}
+
+.tabbar{display:flex;gap:2px;padding:6px;width:min(100%,380px);height:72px;border-radius:36px;--r:36px}
+.tab{flex:1;min-width:0;border:0;background:transparent;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;border-radius:30px;font-size:11px;font-weight:500;cursor:pointer;color:var(--ink)}
+.tab svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.tab[aria-current="page"]{background:color-mix(in srgb,var(--ink) 14%,transparent)}
+
+.player{display:flex;align-items:center;gap:14px;padding:14px;width:min(100%,380px);border-radius:32px;--r:32px}
+.art{flex:none;width:76px;height:76px;border-radius:20px;background:radial-gradient(circle at 68% 32%,var(--sun) 0 22%,transparent 23%),linear-gradient(90deg,var(--teal) 0 50%,var(--blue) 50% 100%)}
+.meta{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.meta strong{font-family:var(--font-display);font-size:15px;line-height:1.25;overflow-wrap:anywhere}
+.meta span{font-family:var(--font-mono);font-size:12px;opacity:.85}
+.bar{height:5px;border-radius:3px;background:var(--track);overflow:hidden;margin-top:8px}
+.bar i{display:block;height:100%;width:34%;background:var(--ink)}
+.pbtn{flex:none;width:48px;height:48px;border-radius:50%;border:0;background:var(--ink);color:var(--bg);display:grid;place-items:center;cursor:pointer}
+.pbtn svg{width:20px;height:20px;fill:currentColor}
+
+.dock{width:min(100%,380px);padding:18px 20px;border-radius:22px;border:1px solid var(--line);background:color-mix(in srgb,var(--surface) 62%,transparent);display:flex;flex-direction:column;gap:12px}
+.dock .row{display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:14px;font-weight:500}
+.dock output{font-family:var(--font-mono);font-size:13px;font-variant-numeric:tabular-nums}
+.sw{position:relative;flex:none;width:88px;height:42px;border:0;padding:0;border-radius:21px;background:var(--track);cursor:pointer;transition:background .25s}
+.sw[aria-checked="true"]{background:var(--teal)}
+.knob{position:absolute;left:2px;top:2px;width:58px;height:38px;border-radius:19px;--r:19px;--tint-bg:rgba(255,255,255,.22);transition:transform .3s cubic-bezier(.3,1.5,.5,1)}
+.sw[aria-checked="true"] .knob{transform:translateX(26px)}
+.sl{position:relative;height:44px;touch-action:none;cursor:pointer;user-select:none;-webkit-user-select:none}
+.sl-track{position:absolute;left:0;right:0;top:17px;height:10px;border-radius:5px;background:var(--track);overflow:hidden}
+.sl-track i{display:block;height:100%;width:50%;background:var(--teal)}
+.thumb{position:absolute;left:0;top:4px;width:56px;height:36px;border-radius:18px;--r:18px;--tint-bg:rgba(255,255,255,.22)}
+
+/* 구현 원리 */
+.notes{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:22px;display:flex;flex-direction:column;gap:18px}
+.steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:18px 20px;counter-reset:s}
+.steps li{border-top:2px solid var(--ink);padding-top:10px;display:flex;flex-direction:column;gap:6px;min-width:0}
+.steps li::before{counter-increment:s;content:counter(s) " / 4";font-family:var(--font-mono);font-size:12px;color:var(--muted)}
+.steps h3{font-family:var(--font-display);font-size:16px;font-weight:700}
+.steps p{font-size:14px;color:var(--muted)}
+.steps img{width:100%;max-width:150px;height:auto;border-radius:12px;border:1px solid var(--line);margin-top:4px}
+.fine{font-size:13px;color:var(--muted);max-width:70ch}
+.fine code{font-family:var(--font-mono);font-size:12px;color:var(--ink)}
+
+@media (max-width:520px){
+  .hero-copy h1 .outline{-webkit-text-stroke-width:2px}
+  .hero-copy .lede{font-size:14px}
+}
+@media (prefers-reduced-motion:reduce){
+  .sun,.scan{animation:none}
+  .knob,.sw{transition:none}
+}
+</style>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs id="lg-defs"></defs></svg>
+
+<div class="wrap">
+  <header class="top">
+    <span class="brand">Liquid Glass Lab</span>
+    <span class="chip" id="status" data-mode="off">확인 중</span>
+  </header>
+
+  <section class="stage hero" id="stage" aria-label="굴절 렌즈 무대">
+    <div class="layer dots"></div>
+    <div class="layer ruler"></div>
+    <div class="layer stripes"></div>
+    <div class="layer slab"></div>
+    <div class="layer sun"></div>
+    <div class="layer ring"></div>
+    <div class="layer scan"></div>
+    <div class="hero-copy">
+      <h1><span>Liquid</span><span class="outline">Glass</span></h1>
+      <p class="lede">뒤의 화면을 실시간으로 휘게 하는 유리 렌즈입니다. 렌즈를 끌어서 글자와 줄무늬가 어떻게 꺾이는지 확인하세요.</p>
+    </div>
+    <div class="hint">렌즈를 드래그하거나 방향키로 움직이세요.<code>n₁·sinθ₁ = n₂·sinθ₂ · 유리 n ≈ 1.52</code></div>
+    <div class="glass lens" id="lens" tabindex="0" role="group" aria-label="굴절 렌즈. 드래그하거나 방향키로 이동"></div>
+  </section>
+
+  <section class="panel" aria-label="렌즈 설정">
+    <div class="panel-head">
+      <h2>렌즈 설정</h2>
+      <div class="head-tools">
+        <div class="seg" role="radiogroup" aria-label="렌즈 모양">
+          <button type="button" role="radio" aria-checked="true" data-shape="circle">원</button>
+          <button type="button" role="radio" aria-checked="false" data-shape="pill">알약</button>
+          <button type="button" role="radio" aria-checked="false" data-shape="card">카드</button>
+        </div>
+        <button type="button" class="btn-ghost" id="reset">초기화</button>
+      </div>
+    </div>
+    <div class="field"><div class="field-row"><label for="p-strength">굴절 강도</label><output id="o-strength"></output></div><input type="range" id="p-strength" min="0" max="80" value="38"></div>
+    <div class="field"><div class="field-row"><label for="p-bezel">베젤 두께</label><output id="o-bezel"></output></div><input type="range" id="p-bezel" min="4" max="100" value="46"></div>
+    <div class="field"><div class="field-row"><label for="p-blur">블러</label><output id="o-blur"></output></div><input type="range" id="p-blur" min="0" max="20" value="0"></div>
+    <div class="field"><div class="field-row"><label for="p-sat">채도</label><output id="o-sat"></output></div><input type="range" id="p-sat" min="100" max="220" value="140"></div>
+    <div class="field"><div class="field-row"><label for="p-spec">반사광</label><output id="o-spec"></output></div><input type="range" id="p-spec" min="0" max="100" value="85"></div>
+    <div class="field"><div class="field-row"><label for="p-angle">광원 각도 (전체 적용)</label><output id="o-angle"></output></div><input type="range" id="p-angle" min="0" max="360" value="135"></div>
+    <div class="field"><div class="field-row"><label for="p-tint">틴트</label><output id="o-tint"></output></div><input type="range" id="p-tint" min="0" max="40" value="10"></div>
+  </section>
+
+  <h2>구성 요소</h2>
+  <section class="stage demo" aria-label="유리 구성 요소 예시">
+    <div class="shape s1"></div><div class="shape s2"></div><div class="shape s3"></div><div class="shape s4"></div>
+    <div class="demo-col">
+      <nav class="glass tabbar" id="tabbar" aria-label="탭 막대 예시">
+        <button type="button" class="tab" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg><span>홈</span></button>
+        <button type="button" class="tab"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.35-4.35"/></svg><span>검색</span></button>
+        <button type="button" class="tab"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg><span>보관함</span></button>
+        <button type="button" class="tab"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></svg><span>설정</span></button>
+      </nav>
+      <article class="glass player" id="player">
+        <div class="art" aria-hidden="true"></div>
+        <div class="meta"><strong>Refraction Study No. 2</strong><span>n = 1.52 · 03:12</span><div class="bar"><i id="pbar"></i></div></div>
+        <button type="button" class="pbtn" id="play" aria-label="재생"></button>
+      </article>
+    </div>
+    <div class="demo-col">
+      <div class="dock">
+        <div class="row"><span id="swLabel">공간 오디오</span>
+          <button type="button" class="sw" id="sw" role="switch" aria-checked="true" aria-labelledby="swLabel"><span class="glass knob" id="knob"></span></button>
+        </div>
+        <div class="row"><span id="slLabel">볼륨</span><output id="slOut">62%</output></div>
+        <div class="sl" id="sl" role="slider" tabindex="0" aria-labelledby="slLabel" aria-valuemin="0" aria-valuemax="100" aria-valuenow="62">
+          <span class="sl-track"><i id="slFill"></i></span>
+          <span class="glass thumb" id="slThumb"></span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="notes">
+    <h2>구현 원리</h2>
+    <ol class="steps">
+      <li><h3>거리장으로 모양 정의</h3><p>렌즈를 둥근 사각형의 부호 거리장(SDF)으로 정의하고, 가장자리에서 안쪽으로 베젤 두께만큼의 띠를 굴절 영역으로 잡습니다.</p></li>
+      <li><h3>변위 맵 생성</h3><p>각 픽셀의 바깥쪽 법선에 굴절량을 곱해 R, G 채널에 담습니다. 128이 변위 0입니다.</p><img id="mapPreview" alt="현재 렌즈의 변위 맵"></li>
+      <li><h3>필터 적용</h3><p><code>feDisplacementMap</code>이 맵대로 배경 픽셀을 옮기고, <code>backdrop-filter: url(#id)</code>로 요소 뒤 화면에만 걸립니다.</p></li>
+      <li><h3>빛 표현</h3><p>림 하이라이트, 안쪽 그림자, 틴트는 CSS 그라데이션과 마스크로 얹습니다. 광원 각도는 CSS 변수 하나입니다.</p></li>
+    </ol>
+    <p class="fine">굴절은 Chrome, Edge 같은 Chromium 계열에서 보입니다. Safari와 Firefox는 SVG 필터를 <code>backdrop-filter</code>에 쓸 수 없어 블러와 채도만 적용한 유리로 대체됩니다.</p>
+  </section>
+</div>
+
+<script>
+(function(){
+  'use strict';
+  var $=function(s){return document.querySelector(s)};
+  var clamp=function(v,a,b){return Math.min(b,Math.max(a,v))};
+  var REFRACT=/Chrome\//.test(navigator.userAgent);
+  var NS='http://www.w3.org/2000/svg';
+  var defs=$('#lg-defs');
+  var uid=0;
+
+  var status=$('#status');
+  status.textContent=REFRACT?'굴절 필터 사용 중':'대체 모드 · 블러 유리';
+  status.setAttribute('data-mode',REFRACT?'on':'off');
+
+  function mk(tag,attrs){
+    var n=document.createElementNS(NS,tag);
+    for(var k in attrs){n.setAttribute(k,attrs[k]);}
+    return n;
+  }
+
+  /* 변위 맵: 가장자리 베젤 구간에서 안쪽 방향으로 샘플링하도록 R,G에 인코딩 */
+  function buildMap(w,h,r,bezel,profile){
+    var c=document.createElement('canvas');
+    c.width=w;c.height=h;
+    var ctx=c.getContext('2d');
+    var img=ctx.createImageData(w,h);
+    var d=img.data;
+    var hw=w/2,hh=h/2;
+    r=Math.min(r,hw,hh);
+    bezel=Math.max(1,Math.min(bezel,Math.min(hw,hh)));
+    for(var y=0;y<h;y++){
+      for(var x=0;x<w;x++){
+        var px=x+0.5-hw,py=y+0.5-hh;
+        var qx=Math.abs(px)-(hw-r),qy=Math.abs(py)-(hh-r);
+        var ox=Math.max(qx,0),oy=Math.max(qy,0);
+        var dist=Math.sqrt(ox*ox+oy*oy)+Math.min(Math.max(qx,qy),0)-r;
+        var R=128,G=128;
+        if(dist<0){
+          var depth=-dist;
+          if(depth<bezel){
+            var t=depth/bezel;
+            var mag=Math.pow(1-t,profile);
+            var nx,ny;
+            if(qx>0&&qy>0){
+              var l=Math.sqrt(qx*qx+qy*qy)||1;
+              nx=(px<0?-1:1)*qx/l;
+              ny=(py<0?-1:1)*qy/l;
+            }else if(qx>qy){nx=px<0?-1:1;ny=0;}
+            else{nx=0;ny=py<0?-1:1;}
+            R=128-nx*mag*127;
+            G=128-ny*mag*127;
+          }
+        }
+        var i=(y*w+x)*4;
+        d[i]=R;d[i+1]=G;d[i+2]=128;d[i+3]=255;
+      }
+    }
+    ctx.putImageData(img,0,0);
+    return c.toDataURL('image/png');
+  }
+
+  var ro=new ResizeObserver(function(es){es.forEach(function(e){queue(e.target)})});
+
+  function glassify(el,getOpts,onMap){
+    var id='lgf'+(uid++);
+    var f=mk('filter',{id:id,'color-interpolation-filters':'sRGB',x:'0',y:'0',width:'100%',height:'100%'});
+    var img=mk('feImage',{x:'0',y:'0',preserveAspectRatio:'none',result:'map'});
+    var disp=mk('feDisplacementMap',{'in':'SourceGraphic',in2:'map',xChannelSelector:'R',yChannelSelector:'G',result:'d'});
+    var sat=mk('feColorMatrix',{'in':'d',type:'saturate',values:'1.2'});
+    f.appendChild(img);f.appendChild(disp);f.appendChild(sat);
+    defs.appendChild(f);
+    el.__g={id:id,img:img,disp:disp,sat:sat,getOpts:getOpts,onMap:onMap,queued:false,key:''};
+    ro.observe(el);
+    queue(el);
+  }
+
+  function queue(el){
+    var g=el.__g;
+    if(!g||g.queued)return;
+    g.queued=true;
+    requestAnimationFrame(function(){g.queued=false;refresh(el)});
+  }
+
+  function refresh(el){
+    var g=el.__g;
+    var w=Math.round(el.offsetWidth),h=Math.round(el.offsetHeight);
+    if(w<4||h<4)return;
+    var o=g.getOpts();
+    var r=Math.min(parseFloat(getComputedStyle(el).borderTopLeftRadius)||0,w/2,h/2);
+    var key=[w,h,r,o.bezel,o.profile].join('|');
+    if(g.key!==key){
+      g.key=key;
+      var url=buildMap(w,h,r,o.bezel,o.profile);
+      g.img.setAttribute('href',url);
+      g.img.setAttribute('width',String(w));
+      g.img.setAttribute('height',String(h));
+      if(g.onMap)g.onMap(url);
+    }
+    g.disp.setAttribute('scale',String(o.strength*2));
+    g.sat.setAttribute('values',String(o.sat));
+    var css;
+    if(REFRACT){
+      css=(o.blur>0?'blur('+o.blur+'px) ':'')+'url(#'+g.id+')';
+    }else{
+      css='blur('+Math.max(o.blur,2)+'px) saturate('+o.sat+')';
+    }
+    el.style.backdropFilter=css;
+    el.style.webkitBackdropFilter=css;
+  }
+
+  /* ---------- 메인 렌즈 ---------- */
+  var stage=$('#stage'),lens=$('#lens'),preview=$('#mapPreview');
+  var SHAPES={circle:[220,220,110],pill:[320,150,75],card:[280,200,44]};
+  var DEF={strength:38,bezel:46,blur:0,sat:140,spec:85,angle:135,tint:10};
+  var S={shape:'circle',strength:38,bezel:46,blur:0,sat:140,spec:85,angle:135,tint:10};
+  var UNIT={strength:' px',bezel:' px',blur:' px',sat:'%',spec:'%',angle:'°',tint:'%'};
+  var pos={x:0,y:0};
+
+  glassify(lens,function(){
+    return {bezel:S.bezel,strength:S.strength,blur:S.blur,sat:S.sat/100,profile:2.2};
+  },function(url){preview.src=url;});
+
+  function place(x,y){
+    var maxX=Math.max(0,stage.clientWidth-lens.offsetWidth);
+    var maxY=Math.max(0,stage.clientHeight-lens.offsetHeight);
+    pos.x=clamp(x,0,maxX);
+    pos.y=clamp(y,0,maxY);
+    lens.style.transform='translate('+pos.x+'px,'+pos.y+'px)';
+  }
+
+  function applyShape(keepCenter){
+    var s=SHAPES[S.shape];
+    var k=Math.min(1,(stage.clientWidth-16)/s[0]);
+    var cx=pos.x+lens.offsetWidth/2,cy=pos.y+lens.offsetHeight/2;
+    var w=Math.round(s[0]*k),h=Math.round(s[1]*k);
+    lens.style.width=w+'px';
+    lens.style.height=h+'px';
+    lens.style.borderRadius=Math.round(s[2]*k)+'px';
+    if(keepCenter)place(cx-w/2,cy-h/2);else place(pos.x,pos.y);
+    queue(lens);
+  }
+
+  var drag=null;
+  lens.addEventListener('pointerdown',function(e){
+    var r=stage.getBoundingClientRect();
+    drag={x:e.clientX-r.left-pos.x,y:e.clientY-r.top-pos.y};
+    lens.setPointerCapture(e.pointerId);
+    lens.classList.add('is-drag');
+    e.preventDefault();
+  });
+  lens.addEventListener('pointermove',function(e){
+    if(!drag)return;
+    var r=stage.getBoundingClientRect();
+    place(e.clientX-r.left-drag.x,e.clientY-r.top-drag.y);
+  });
+  function endDrag(){drag=null;lens.classList.remove('is-drag');}
+  lens.addEventListener('pointerup',endDrag);
+  lens.addEventListener('pointercancel',endDrag);
+  lens.addEventListener('keydown',function(e){
+    var step=e.shiftKey?48:12;
+    var dx=0,dy=0;
+    if(e.key==='ArrowLeft')dx=-step;
+    else if(e.key==='ArrowRight')dx=step;
+    else if(e.key==='ArrowUp')dy=-step;
+    else if(e.key==='ArrowDown')dy=step;
+    else return;
+    e.preventDefault();
+    place(pos.x+dx,pos.y+dy);
+  });
+
+  document.querySelectorAll('[data-shape]').forEach(function(b){
+    b.addEventListener('click',function(){
+      S.shape=b.getAttribute('data-shape');
+      document.querySelectorAll('[data-shape]').forEach(function(x){
+        x.setAttribute('aria-checked',x===b?'true':'false');
+      });
+      applyShape(true);
+    });
+  });
+
+  function applySetting(k){
+    if(k==='spec')lens.style.setProperty('--spec',String(S.spec/100));
+    else if(k==='tint')lens.style.setProperty('--tint',String(S.tint/100));
+    else if(k==='angle')document.documentElement.style.setProperty('--la',S.angle+'deg');
+    else queue(lens);
+  }
+  Object.keys(DEF).forEach(function(k){
+    var inp=$('#p-'+k),out=$('#o-'+k);
+    function upd(){
+      S[k]=+inp.value;
+      out.textContent=inp.value+UNIT[k];
+      applySetting(k);
+    }
+    inp.addEventListener('input',upd);
+    out.textContent=inp.value+UNIT[k];
+  });
+  $('#reset').addEventListener('click',function(){
+    Object.keys(DEF).forEach(function(k){
+      var inp=$('#p-'+k);
+      inp.value=String(DEF[k]);
+      inp.dispatchEvent(new Event('input'));
+    });
+    S.shape='circle';
+    document.querySelectorAll('[data-shape]').forEach(function(x){
+      x.setAttribute('aria-checked',x.getAttribute('data-shape')==='circle'?'true':'false');
+    });
+    applyShape(true);
+  });
+
+  applyShape(false);
+  place(stage.clientWidth*0.6-lens.offsetWidth/2,stage.clientHeight*0.3);
+  window.addEventListener('resize',function(){applyShape(true)});
+
+  /* ---------- 구성 요소 ---------- */
+  glassify($('#tabbar'),function(){return {bezel:16,strength:14,blur:3,sat:1.3,profile:2};});
+  glassify($('#player'),function(){return {bezel:20,strength:18,blur:6,sat:1.35,profile:2};});
+  glassify($('#knob'),function(){return {bezel:12,strength:14,blur:0,sat:1.2,profile:2};});
+  glassify($('#slThumb'),function(){return {bezel:12,strength:14,blur:0,sat:1.2,profile:2};});
+
+  var tabs=document.querySelectorAll('.tab');
+  tabs.forEach(function(t){
+    t.addEventListener('click',function(){
+      tabs.forEach(function(x){x.removeAttribute('aria-current');});
+      t.setAttribute('aria-current','page');
+    });
+  });
+
+  var sw=$('#sw');
+  sw.addEventListener('click',function(){
+    sw.setAttribute('aria-checked',sw.getAttribute('aria-checked')==='true'?'false':'true');
+  });
+
+  var sl=$('#sl'),th=$('#slThumb'),fill=$('#slFill'),out=$('#slOut');
+  var vol=62;
+  var TW=56;
+  function paintSlider(){
+    var max=Math.max(0,sl.clientWidth-TW);
+    th.style.transform='translateX('+(vol/100*max)+'px)';
+    fill.style.width=(vol/100*max+TW/2)+'px';
+    out.textContent=vol+'%';
+    sl.setAttribute('aria-valuenow',String(vol));
+  }
+  function setFromX(cx){
+    var r=sl.getBoundingClientRect();
+    var max=Math.max(1,r.width-TW);
+    vol=Math.round(clamp((cx-r.left-TW/2)/max,0,1)*100);
+    paintSlider();
+  }
+  sl.addEventListener('pointerdown',function(e){
+    sl.setPointerCapture(e.pointerId);
+    setFromX(e.clientX);
+  });
+  sl.addEventListener('pointermove',function(e){
+    if(sl.hasPointerCapture(e.pointerId))setFromX(e.clientX);
+  });
+  sl.addEventListener('keydown',function(e){
+    var step=e.shiftKey?10:2;
+    if(e.key==='ArrowLeft'||e.key==='ArrowDown')vol=clamp(vol-step,0,100);
+    else if(e.key==='ArrowRight'||e.key==='ArrowUp')vol=clamp(vol+step,0,100);
+    else return;
+    e.preventDefault();
+    paintSlider();
+  });
+  new ResizeObserver(paintSlider).observe(sl);
+  paintSlider();
+
+  var ICON_PLAY='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>';
+  var ICON_PAUSE='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg>';
+  var playBtn=$('#play'),pbar=$('#pbar');
+  var playing=false,prog=34;
+  playBtn.innerHTML=ICON_PLAY;
+  playBtn.addEventListener('click',function(){
+    playing=!playing;
+    playBtn.innerHTML=playing?ICON_PAUSE:ICON_PLAY;
+    playBtn.setAttribute('aria-label',playing?'일시정지':'재생');
+  });
+  setInterval(function(){
+    if(!playing)return;
+    prog=(prog+0.5)%100;
+    pbar.style.width=prog+'%';
+  },200);
+})();
+</script>
+
+</body></html>
