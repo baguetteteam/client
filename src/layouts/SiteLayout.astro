@@ -37,7 +37,7 @@ const globalLinks = [
     <a class="skip-link" href="#main-content">Skip to content</a>
     <header class="global-nav">
       <nav class="nav-inner" aria-label="Global navigation">
-        <a class="nav-brand" href="/">baguetteTeam</a>
+        <a class="nav-brand" href="/" aria-label="baguetteTeam home"><img src="https://raw.githubusercontent.com/baguetteteam/resource/main/assets/baguetteteam_logo.png" alt="baguetteTeam" /></a>
         <div class="nav-links">
           {globalLinks.map((item) => (
             <a href={item.href} aria-current={currentPath === item.href ? "page" : undefined}>{item.label}</a>
